@@ -1,0 +1,83 @@
+{
+  "config": {
+    "data_root": "/kaggle/input/datasets/hyyyrwang/buildings-dataset",
+    "work_dir": "/kaggle/working",
+    "img_size": 256,
+    "mask_rule": "nonzero",
+    "fg_values": [],
+    "mask_threshold": 127,
+    "val_frac": 0.1,
+    "test_frac": 0.1,
+    "block_size": 50,
+    "near_dup_hamming": 4,
+    "drop_exact_duplicates": true,
+    "encoder_name": "resnet34",
+    "encoder_weights": "imagenet",
+    "local_encoder_weights": "",
+    "allow_random_init_fallback": false,
+    "epochs": 12,
+    "batch_size": 16,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "warmup_epochs": 1.0,
+    "min_lr_ratio": 0.02,
+    "grad_clip": 1.0,
+    "bce_weight": 0.5,
+    "dice_weight": 0.5,
+    "threshold": 0.5,
+    "patience": 7,
+    "min_delta": 0.0001,
+    "num_workers": 4,
+    "seed": 42,
+    "deterministic": false,
+    "resume": true,
+    "run_pilot": true,
+    "pilot_train_n": 320,
+    "pilot_val_n": 96,
+    "pilot_epochs": 2,
+    "extra_image_dir": "",
+    "rescan": false,
+    "keep_last_checkpoint": true
+  },
+  "effective_batch_size": 16,
+  "tuned_threshold": 0.5,
+  "encoder_init": "imagenet (pretrained)",
+  "mask_binarizer": {
+    "rule": "nonzero",
+    "values": [],
+    "threshold": 127
+  },
+  "normalization": {
+    "mean": [
+      0.48500001430511475,
+      0.4560000002384186,
+      0.4059999883174896
+    ],
+    "std": [
+      0.2290000021457672,
+      0.2240000069141388,
+      0.22499999403953552
+    ]
+  },
+  "splits": {
+    "train": 4745,
+    "val": 628,
+    "test": 649,
+    "official_test": 8
+  },
+  "best_epoch": 12,
+  "dataset_root": "/kaggle/input/datasets/hyyyrwang/buildings-dataset",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "smp": "0.5.0",
+    "opencv": "4.14.0",
+    "numpy": "2.1.3",
+    "python": "3.13.16"
+  },
+  "device": "Tesla T4",
+  "inference_usage": "import solarsite_infer as si; model, meta = si.load_model('solarsite_unet_resnet34_best.pt'); mask, prob = si.predict_mask(model, image, threshold=meta['threshold'])",
+  "limitations": [
+    "Trained on 256x256 tiles of unknown ground resolution; other cities/sensors may need `scale` tuning or fine-tuning.",
+    "Outputs are pixel masks; no metric area is derived."
+  ]
+}

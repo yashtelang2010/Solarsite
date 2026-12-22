@@ -1,0 +1,18 @@
+{
+  "n_pairs": 6038,
+  "mask_value_pixel_counts": {
+    "0": 317892952,
+    "76": 12124445,
+    "140": 377211,
+    "160": 392336,
+    "169": 67213184
+  },
+  "n_distinct_mask_values": 5,
+  "binarizer": {
+    "rule": "nonzero",
+    "values": [],
+    "threshold": 127
+  },
+  "building_pixel_fraction": 0.20127424682637288,
+  "images_without_buildings": 118
+}

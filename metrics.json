@@ -1,0 +1,134 @@
+{
+  "created": "2026-12-21T19:47:33",
+  "model": "U-Net + ResNet34 (ImageNet encoder)",
+  "model_selection": "best validation IoU at threshold 0.5",
+  "best_epoch": 12,
+  "epochs_run": 12,
+  "threshold_default": 0.5,
+  "threshold_tuned_on_validation": 0.5,
+  "validation": {
+    "thr_0.5": {
+      "iou": 0.6701463907983846,
+      "dice": 0.8025001814098855,
+      "precision": 0.8017104391187729,
+      "recall": 0.8032914811408016,
+      "f1": 0.8025001814098855,
+      "accuracy": 0.9252717813868432,
+      "mean_image_iou": 0.6432379617332519,
+      "mean_image_dice": 0.7548810944188572,
+      "threshold": 0.5
+    },
+    "n_images": 628
+  },
+  "test_heldout": {
+    "thr_0.5": {
+      "iou": 0.6618391759357266,
+      "dice": 0.7965141098121806,
+      "precision": 0.8130726762197257,
+      "recall": 0.7806165265195067,
+      "f1": 0.7965141098121807,
+      "accuracy": 0.927657704874988,
+      "mean_image_iou": 0.6205383760993279,
+      "mean_image_dice": 0.7346110493452235,
+      "threshold": 0.5
+    },
+    "n_images": 649,
+    "loss_bce_dice": 0.2253057493818192
+  },
+  "test_official": {
+    "thr_0.5": {
+      "iou": 0.6507919771872229,
+      "dice": 0.7884603101792443,
+      "precision": 0.7955602685633268,
+      "recall": 0.7814859576427255,
+      "f1": 0.7884603101792445,
+      "accuracy": 0.86102294921875,
+      "mean_image_iou": 0.6416577111974724,
+      "mean_image_dice": 0.7688118073637416,
+      "threshold": 0.5
+    },
+    "n_images": 8,
+    "loss_bce_dice": 0.3025035560131073
+  },
+  "validation_threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "iou": 0.661759,
+      "dice": 0.796456,
+      "precision": 0.74944,
+      "recall": 0.849766,
+      "f1": 0.796456
+    },
+    {
+      "threshold": 0.35,
+      "iou": 0.665873,
+      "dice": 0.799428,
+      "precision": 0.764073,
+      "recall": 0.838215,
+      "f1": 0.799428
+    },
+    {
+      "threshold": 0.4,
+      "iou": 0.668654,
+      "dice": 0.801429,
+      "precision": 0.777632,
+      "recall": 0.826728,
+      "f1": 0.801429
+    },
+    {
+      "threshold": 0.45,
+      "iou": 0.669753,
+      "dice": 0.802218,
+      "precision": 0.790254,
+      "recall": 0.814549,
+      "f1": 0.802218
+    },
+    {
+      "threshold": 0.5,
+      "iou": 0.670146,
+      "dice": 0.8025,
+      "precision": 0.80171,
+      "recall": 0.803291,
+      "f1": 0.8025
+    },
+    {
+      "threshold": 0.55,
+      "iou": 0.669614,
+      "dice": 0.802119,
+      "precision": 0.812377,
+      "recall": 0.792116,
+      "f1": 0.802119
+    },
+    {
+      "threshold": 0.6,
+      "iou": 0.668036,
+      "dice": 0.800985,
+      "precision": 0.823133,
+      "recall": 0.779999,
+      "f1": 0.800985
+    },
+    {
+      "threshold": 0.65,
+      "iou": 0.665566,
+      "dice": 0.799207,
+      "precision": 0.834816,
+      "recall": 0.766512,
+      "f1": 0.799207
+    },
+    {
+      "threshold": 0.7,
+      "iou": 0.661977,
+      "dice": 0.796614,
+      "precision": 0.847318,
+      "recall": 0.751635,
+      "f1": 0.796614
+    }
+  ],
+  "notes": [
+    "IoU/Dice/precision/recall/F1 are computed from pixel counts accumulated over each whole split; pixel-level F1 equals Dice.",
+    "mean_image_* are per-image averages (empty reference + empty prediction counts as 1.0).",
+    "The official test folder has only 8 images; its scores are anecdotal.",
+    "No geographic metadata exists, so the splits are leakage-reduced, not proven geographically disjoint.",
+    "Pixel statistics only - no ground resolution is known, so no square-metre areas are reported."
+  ]
+}
